@@ -57,7 +57,7 @@ main img { display: block; width: 100%; height: auto; border-radius: 3px; }
 h1 { font-size: clamp(4rem, 9vw, 7.8rem); line-height: .98; }
 h1 em, .story em { display: block; }
 .subtitle { margin-top: 2.25rem; font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -.015em; line-height: 1.4; }
-.label, figcaption {
+.label, figcaption > span {
   color: var(--light);
   font-size: .75rem;
   font-weight: 600;
@@ -67,8 +67,11 @@ h1 em, .story em { display: block; }
 .label { margin-bottom: 1.6rem; }
 figure { max-width: 440px; justify-self: end; }
 figure img { box-shadow: 0 18px 40px #07070860; }
-figcaption { margin-top: 1rem; text-align: right; color: #dec6a8; }
-figcaption span { color: var(--light); padding-right: .75rem; border-right: 1px solid var(--rule); margin-right: .75rem; }
+figcaption { margin-top: 1rem; text-align: right; font-size: .9rem; }
+figcaption a { color: var(--ink); text-decoration: none; }
+figcaption a:hover { color: var(--light); text-decoration: underline; }
+figcaption [lang="ja"] { color: var(--light); padding-right: .75rem; border-right: 1px solid var(--rule); margin-right: .6rem; }
+figcaption > span { display: block; color: #dec6a8; font-size: .67rem; margin-top: .25rem; }
 #table, aside { text-align: center; }
 .menu-intro, aside p { max-width: 60ch; margin: 1.5rem auto 0; }
 .plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; text-align: left; margin-top: 3rem; }
@@ -83,7 +86,7 @@ aside p { margin: 0 auto 1.75rem; max-width: 36ch; font-size: clamp(1.4rem, 2.6v
   .intro { text-align: center; padding-top: 2.5rem; }
   .subtitle { margin-top: 1.5rem; }
   figure { justify-self: center; }
-  figure img { aspect-ratio: 1.12; object-fit: cover; object-position: 50% 36%; }
+  figure img { aspect-ratio: 1; object-fit: cover; object-position: top; }
+  figcaption { text-align: center; }
   .plates { max-width: 440px; margin-inline: auto; gap: 2.75rem; }
-  .plates img { aspect-ratio: 5/4; object-fit: cover; }
 }
