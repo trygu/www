@@ -10,14 +10,19 @@ permalink: /sitemap.xml
     <loc>https://falch.me/kanjifuda/</loc>
   </url>
   <url>
+    <loc>https://falch.me/kanjifuda/privacy/</loc>
+  </url>
+  <url>
     <loc>https://falch.me/ketoizakaya/</loc>
   </url>
   <url>
     <loc>https://falch.me/wokthisway/</loc>
   </url>
+  {% if site.recipes.size > 0 %}
   <url>
     <loc>https://falch.me/wokthisway/recipes/</loc>
   </url>
+  {% endif %}
   {% for recipe in site.recipes %}
   <url>
     <loc>https://falch.me{{ recipe.url }}</loc>

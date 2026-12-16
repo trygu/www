@@ -1,0 +1,27 @@
+---
+layout: null
+---
+# falch.me — {{ site.author }}
+
+> {{ site.author }} grew up in Nara, Japan. He writes low-carb Asian cookbooks and created Kanji Hanafuda, an app for practicing Japanese reading.
+
+## Japanese reading
+
+- [Kanji Hanafuda]({{ '/kanjifuda/' | absolute_url }}): Practice kanji in words and sentences with audio, spaced repetition and seasonal hanafuda illustrations. The five decks cover estimated JLPT levels N5 through N1.
+- [Kanji Hanafuda on the App Store](https://apps.apple.com/app/id6825701527): Download for iPhone and iPad.
+- [App privacy policy]({{ '/kanjifuda/privacy/' | absolute_url }}): How the app handles progress, iCloud sync and purchases.
+
+## Cookbooks
+
+- [Wok This Way – A Keto Journey Through Asia]({{ '/wokthisway/' | absolute_url }}): Published cookbook by Trygve Falch covering low-carb ramen, dumplings, hotpots, sauces and sides.
+- [Wok This Way on Amazon]({{ site.amazon }}): Book listing and purchasing information.
+- [The Keto Izakaya]({{ '/ketoizakaya/' | absolute_url }}): Cookbook in progress, inspired by an izakaya in Osaka. The preview introduces Japanese obanzai, Korean banchan and dashi. No release date has been announced.
+{% if site.recipes.size > 0 %}
+## Recipes
+
+- [Online recipes]({{ '/wokthisway/recipes/' | absolute_url }}): Recipes by {{ site.author }}.
+{% endif %}
+## Optional
+
+- [Homepage]({{ '/' | absolute_url }}): Project links and a playable browser game.
+- [XML sitemap]({{ '/sitemap.xml' | absolute_url }}): Public pages on falch.me.

@@ -1,5 +1,6 @@
 ---
 title: Creamy Kimchi Noodles
+published: false
 description: A creamy, spicy keto noodle bowl — shirataki noodles, kimchi, sausage and a silky egg yolk.
 date: 2025-05-20
 image: /images/creamy-kimchi-noodles.jpeg
