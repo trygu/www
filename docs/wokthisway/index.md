@@ -1,6 +1,7 @@
 ---
 layout: base
-description: Keto-friendly Asian recipes — low-carb ramen, dumplings, sauces, and weeknight meals.
+hide-header: true
+description: Explore Trygve Falch’s keto Asian cookbook, from rich ramen broths to cabbage-wrapped dumplings. Try a recipe at home or find Wok This Way on Amazon.
 jsonld:
   "@context": https://schema.org
   "@type": Book
@@ -10,54 +11,34 @@ jsonld:
     name: "Trygve Falch"
   datePublished: 2025-01-01
   description: A keto-friendly Asian cookbook filled with low-carb recipes, from ramen to dumplings, that bring joy and flavor to your table.
-  image: /images/wokthisway.jpeg
+  image: https://falch.me/images/wokthisway.jpeg
   publisher: Self-Published
   url: "https://www.amazon.com/dp/B0F3P4BPRZ"
 ---
 
-<section class="container book-section">
-    <p class="eyebrow">A Keto Journey Through Asia</p>
-    <h2 class="book-title">Wok This Way</h2>
-    <p class="book-lede">Flavor-forward, keto-friendly recipes inspired by East Asian kitchens — brothy ramens, hotpots, dumplings, and umami-rich sauces. Practical swaps and clear techniques that make low-carb cooking approachable for everyday life.</p>
-
-    <div class="book-cover-hero">
-        <a href="{{ site.amazon }}" target="_blank" rel="noopener" aria-label="Buy Wok This Way on Amazon">
-            <img src="/images/wokthisway.jpeg" alt="Wok This Way – Keto Asian Cookbook cover" class="book-cover" loading="eager">
-        </a>
+<section class="book-section">
+    <div class="book-copy">
+        <p class="eyebrow">{{ site.description }}</p>
+        <h1>Wok <em>This Way</em></h1>
+        <p class="lede">A low-carb cookbook for people who still crave ramen and dumplings.</p>
+        <p>Wrap dumplings in tender napa cabbage. Dry-fry shirataki noodles for a firmer bite. Finish the bowl with a spoonful of homemade chili oil.</p>
+        <div class="actions">
+            <a class="button" href="{{ site.amazon }}" target="_blank" rel="noopener">Buy on Amazon <span aria-hidden="true">↗</span></a>
+            <a href="#recipes">Try a recipe <span aria-hidden="true">↓</span></a>
+        </div>
     </div>
-
-    <ul class="book-features">
-        <li>Brothy and dry-style keto ramen</li>
-        <li>Dumplings with napa or pak choi wrappers</li>
-        <li>Sauces and sides that boost flavor</li>
-        <li>Smart swaps that keep carbs low</li>
-        <li>Practical guidance for keto &amp; intermittent fasting</li>
-    </ul>
-
-    <p class="pull-quote">No rice. No guilt. Just good food.</p>
-
-    <div class="amazon-link-wrapper">
-        <a href="{{ site.amazon }}" target="_blank" rel="noopener" class="amazon-link">
-            Buy on Amazon
-        </a>
-    </div>
+    <a href="{{ site.amazon }}" target="_blank" rel="noopener" class="cover" aria-label="Buy Wok This Way on Amazon">
+        <img src="/images/wok-cover.webp" width="800" height="1280" alt="Wok This Way – A Keto Journey Through Asia by Trygve Falch" fetchpriority="high">
+    </a>
 </section>
 
-<section class="container container--wide" id="recipes">
-    <h2 class="book-title">Recipes</h2>
-    <p>A growing collection of recipes from the book. New ones land here first.</p>
+<section id="recipes">
+    <h2 class="eyebrow">From the book</h2>
+    {% include recipe-grid.html %}
+</section>
 
-    <ul class="recipe-grid">
-        {% for recipe in site.recipes %}
-        <li>
-            <a class="recipe-card" href="{{ recipe.url }}">
-                <div class="recipe-card__img">
-                    <img src="{{ recipe.image }}" alt="{{ recipe.title }}" loading="lazy">
-                </div>
-                <h3 class="recipe-card__title">{{ recipe.title }}</h3>
-                <p class="recipe-card__caption">{{ recipe.caption }}</p>
-            </a>
-        </li>
-        {% endfor %}
-    </ul>
+<section class="book-end">
+    <h2>No rice. No guilt. <em>Just good food.</em></h2>
+    <p>Explore East Asian cooking through brothy and dry-style ramen, hotpots, dumplings, sauces and sides, with practical guidance on keto and intermittent fasting.</p>
+    <a href="{{ site.amazon }}" target="_blank" rel="noopener" class="button">Find the book on Amazon <span aria-hidden="true">↗</span></a>
 </section>

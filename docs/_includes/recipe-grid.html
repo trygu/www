@@ -1,0 +1,16 @@
+<ul class="recipe-grid">
+    {% for recipe in site.recipes %}
+    <li>
+        <a class="recipe-card" href="{{ recipe.url }}">
+            {% if recipe.image %}
+            <img src="{{ recipe.image }}" alt="" loading="lazy">
+            {% endif %}
+            <div>
+                <h3>{{ recipe.title | escape }}</h3>
+                <p>{{ recipe.description | default: recipe.caption | escape }}</p>
+                <span class="read-recipe">Read recipe <span aria-hidden="true">→</span></span>
+            </div>
+        </a>
+    </li>
+    {% endfor %}
+</ul>

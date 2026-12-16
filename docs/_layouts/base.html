@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if page.title %}{{ page.title }} – Wok This Way{% else %}{{ site.title }} – {{ site.description }}{% endif %}</title>
-    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-    <link rel="canonical" href="{% if page.canonical %}{{ page.canonical }}{% else %}{{ site.url }}{{ page.url | remove: 'index.html' }}{% endif %}">
-    <meta property="og:type" content="{% if page.title %}article{% else %}website{% endif %}">
-    <meta property="og:site_name" content="Wok This Way">
-    <meta property="og:title" content="{% if page.title %}{{ page.title }} – Wok This Way{% else %}{{ site.title }} – {{ site.description }}{% endif %}">
-    <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-    <meta property="og:url" content="{% if page.canonical %}{{ page.canonical }}{% else %}{{ site.url }}{{ page.url | remove: "index.html" }}{% endif %}">
-    <meta property="og:image" content="{% if page.image %}{{ site.url }}{{ page.image }}{% else %}{{ site.url }}/images/wokthisway.jpeg{% endif %}">
+    {% capture title %}{% if page.title %}{{ page.title }} – {{ site.title }}{% else %}{{ site.title }} – {{ site.description }}{% endif %}{% endcapture %}
+    {% assign canonical = page.canonical | default: page.url | remove: 'index.html' | absolute_url %}
+    {% assign description = page.description | default: site.description | escape %}
+    <title>{{ title | escape }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="author" content="{{ site.author | escape }}">
+    <link rel="canonical" href="{{ canonical }}">
+    <meta property="og:type" content="{% if page.collection == 'recipes' %}article{% else %}website{% endif %}">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:title" content="{{ title | escape }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:image" content="{{ page.image | default: '/images/wok-share.jpg' | absolute_url }}">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
-    <link rel="stylesheet" href="/wokthisway/css/style.css">
+    <link rel="preload" href="/wokthisway/css/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/wokthisway/css/style.css?v=cookbook-1">
     {% if page.jsonld %}
     <script type="application/ld+json">
     {{ page.jsonld | jsonify }}
@@ -23,19 +29,18 @@
     {% endif %}
 </head>
 <body>
-    <header>
-        <h1>Wok This Way</h1>
-        <p class="subtitle">Keto Asian recipes — low-carb ramen, dumplings & weeknight meals.</p>
+    <header class="masthead">
+        <a class="brand" href="/wokthisway/">
+            <svg width="44" height="40" viewBox="0 0 48 44" fill="none" aria-hidden="true">
+                <path d="M4 21h36c-2 10-9 16-18 16S6 31 4 21Z" fill="currentColor"/>
+                <path d="M38 23l8-7M15 39h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M15 16c4-5-5-6 0-11m8 11c5-6-6-7 0-14m7 14c4-5-4-6 1-10" stroke="var(--chili)" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+            {% if page.hide-header %}{{ site.author }}{% else %}{{ site.title }}{% endif %}
+        </a>
         <nav class="main-nav" aria-label="Primary navigation">
-            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
-                <span class="menu-bar"></span>
-                <span class="menu-bar"></span>
-                <span class="menu-bar"></span>
-            </button>
-            <ul id="primary-nav" class="nav-list">
-                <li><a href="/wokthisway/">The Book</a></li>
-                <li><a href="/wokthisway/recipes/">Recipes</a></li>
-            </ul>
+            <a href="/wokthisway/"{% if page.url == '/wokthisway/' %} aria-current="page"{% endif %}>The book</a>
+            <a href="/wokthisway/recipes/"{% if page.url == '/wokthisway/recipes/' %} aria-current="page"{% elsif page.collection == 'recipes' %} aria-current="location"{% endif %}>Recipes</a>
         </nav>
     </header>
 
@@ -44,11 +49,9 @@
     </main>
 
     <footer>
-        <div class="footer-content">
-            <p class="footer-email"><a href="mailto:{{ site.email }}">{{ site.author }}</a> © {{ 'now' | date: '%Y' }} Wok This Way. All Rights Reserved.</p>
-        </div>
+        <span>© {{ 'now' | date: '%Y' }} {{ site.author }}</span>
+        <a href="mailto:{{ site.email }}">Contact</a>
     </footer>
 
-    <script src="/wokthisway/js/nav.js"></script>
 </body>
 </html>

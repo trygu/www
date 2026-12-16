@@ -2,17 +2,22 @@
 layout: base
 ---
 
-<article class="container container--wide">
-    {% if page.image %}
-    <div class="polaroid polaroid--center">
-        <img src="{{ page.image }}" alt="{{ page.title }}" loading="lazy">
-        {% if page.caption %}
-        <div class="caption">{{ page.caption }}</div>
+<article class="recipe">
+    <div class="recipe-intro">
+        <div>
+            <a href="/wokthisway/recipes/" class="eyebrow">← Recipes</a>
+            <h1>{{ page.title | escape }}</h1>
+            {% if page.caption %}<p class="lede">{{ page.caption }}</p>{% endif %}
+        </div>
+        {% if page.image %}
+        <img src="{{ page.image }}" alt="{{ page.title | escape }}" fetchpriority="high">
         {% endif %}
     </div>
-    {% endif %}
-
-    <h2 class="book-title">{{ page.title }}</h2>
-
-    {{ content }}
+    <div class="directions">
+        {{ content }}
+    </div>
 </article>
+<aside class="book-end">
+    <h2>Wok <em>This Way</em></h2>
+    <a href="{{ site.amazon }}" target="_blank" rel="noopener" class="button">Find the book on Amazon <span aria-hidden="true">↗</span></a>
+</aside>
