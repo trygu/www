@@ -1,3 +1,6 @@
+---
+project: kanjifuda
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -36,7 +39,8 @@
   <link rel="icon" href="/kanjifuda/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/kanjifuda/app-icon.png">
   <link rel="preload" href="/kanjifuda/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/kanjifuda/style.css?v=print-2">
+  <link rel="stylesheet" href="/kanjifuda/style.css?v=print-3">
+  <link rel="stylesheet" href="/related-works.css">
 </head>
 <body class="landing">
   <div class="page">
@@ -165,6 +169,7 @@
         </div>
       </section>
     </main>
+    {% include related-works.html %}
     <footer class="site-footer">
       <span>© 2026 Trygve Tatsuya Falch</span>
       <nav aria-label="Support">

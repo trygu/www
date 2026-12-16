@@ -1,0 +1,23 @@
+<section class="related-works" aria-labelledby="related-heading">
+  <h2 id="related-heading">Also by {{ site.author | escape }}</h2>
+  <div class="works-list">
+    {% unless page.project == 'wokthisway' %}
+    <a href="/wokthisway/">
+      <img src="/images/wokthisway-thumb.jpg" width="96" height="154" loading="lazy" alt="">
+      <span><strong>Wok This Way</strong>Low-carb cooking inspired by East Asian kitchens, from ramen to dumplings.</span>
+    </a>
+    {% endunless %}
+    {% unless page.project == 'ketoizakaya' %}
+    <a href="/ketoizakaya/">
+      <img src="/images/izakaya-thumb.jpg" width="96" height="156" loading="lazy" alt="">
+      <span><strong>The Keto Izakaya</strong>{% if page.project == 'kanjifuda' %}Read the izakaya menu. Then cook what’s on it.{% else %}Small plates, Korean banchan and the secret of dashi.{% endif %} <em>In the works.</em></span>
+    </a>
+    {% endunless %}
+    {% unless page.project == 'kanjifuda' %}
+    <a href="/kanjifuda/">
+      <img src="/images/kanjifuda-thumb.jpg" width="96" height="157" loading="lazy" alt="">
+      <span><strong>Kanji Hanafuda</strong>Practice reading Japanese, four seasonal cards at a time.</span>
+    </a>
+    {% endunless %}
+  </div>
+</section>

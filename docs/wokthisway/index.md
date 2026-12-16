@@ -1,5 +1,6 @@
 ---
 layout: base
+project: wokthisway
 hide-header: true
 description: Explore Trygve Falch’s keto Asian cookbook, from rich ramen broths to cabbage-wrapped dumplings. Try a recipe at home or find Wok This Way on Amazon.
 jsonld:
@@ -42,15 +43,3 @@ jsonld:
     <p>Explore East Asian cooking through brothy and dry-style ramen, hotpots, dumplings, sauces and sides, with practical guidance on keto and intermittent fasting.</p>
     <a href="{{ site.amazon }}" target="_blank" rel="noopener" class="button">Find the book on Amazon <span aria-hidden="true">↗</span></a>
 </section>
-
-<aside class="next-book">
-    <a href="/ketoizakaya/">
-        <img src="/ketoizakaya/counter.webp" width="768" height="1024" loading="lazy" alt="">
-        <div>
-            <p class="eyebrow">My next cookbook</p>
-            <h2>The Keto <em>Izakaya</em></h2>
-            <p>From a hot wok to a shared table. A first look at the small plates, Korean banchan and dashi behind my next book.</p>
-            <span class="read-recipe">Preview the book <span aria-hidden="true">→</span></span>
-        </div>
-    </a>
-</aside>

@@ -13,6 +13,8 @@
   color-scheme: dark;
   --ink: #fff2dc;
   --light: #ff966c;
+  --works-title: 400 1.35rem/1.15 "Counter Serif", Georgia, serif;
+  --works-accent: var(--light);
   --rule: #e6c39242;
   --space: clamp(3.5rem, 7vw, 6.5rem);
   background: #151c28 radial-gradient(ellipse 52% 650px at 76% 300px, #903d213d, transparent);
@@ -39,8 +41,10 @@ header { border-bottom: 1px solid var(--rule); }
 header a { color: var(--ink); text-decoration: none; }
 header a:hover { color: var(--light); }
 .author { gap: .75rem; font: 1.3rem "Counter Serif", Georgia, serif; }
-section, aside { padding-block: var(--space); border-bottom: 1px solid var(--rule); }
-h1, h2, h3, .subtitle, aside p {
+main section { padding-block: var(--space); border-bottom: 1px solid var(--rule); }
+main section:last-child { border-bottom: 0; }
+footer { border-top: 1px solid var(--rule); }
+h1, h2, h3, .subtitle {
   font: 400 clamp(2.4rem, 4.5vw, 3.8rem)/1.1 "Counter Serif", Georgia, serif;
   letter-spacing: -.04em;
   margin: 0;
@@ -72,12 +76,11 @@ figcaption a { color: var(--ink); text-decoration: none; }
 figcaption a:hover { color: var(--light); text-decoration: underline; }
 figcaption [lang="ja"] { color: var(--light); padding-right: .75rem; border-right: 1px solid var(--rule); margin-right: .6rem; }
 figcaption > span { display: block; color: #dec6a8; font-size: .67rem; margin-top: .25rem; }
-#table, aside { text-align: center; }
-.menu-intro, aside p { max-width: 60ch; margin: 1.5rem auto 0; }
+#table { text-align: center; }
+.menu-intro { max-width: 60ch; margin: 1.5rem auto 0; }
 .plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; text-align: left; margin-top: 3rem; }
 h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin: 1.3rem 0 .8rem; }
 article p { font-size: 1rem; }
-aside p { margin: 0 auto 1.75rem; max-width: 36ch; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.4; letter-spacing: -.02em; }
 @media (max-width: 740px) {
   body { font-size: 1rem; }
   header { flex-direction: column; padding-block: 1rem; }

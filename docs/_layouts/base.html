@@ -21,7 +21,8 @@
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="preload" href="/wokthisway/css/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/wokthisway/css/style.css?v=cookbook-2">
+    <link rel="stylesheet" href="/wokthisway/css/style.css?v=cookbook-3">
+    {% if page.project %}<link rel="stylesheet" href="/related-works.css">{% endif %}
     {% if page.jsonld %}
     <script type="application/ld+json">
     {{ page.jsonld | jsonify }}
@@ -48,6 +49,7 @@
         {{ content }}
     </main>
 
+    {% if page.project %}{% include related-works.html %}{% endif %}
     <footer>
         <span>© {{ 'now' | date: '%Y' }} {{ site.author }}</span>
         <a href="mailto:{{ site.email }}">Contact</a>
