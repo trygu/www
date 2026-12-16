@@ -12,6 +12,7 @@
   <link rel="icon" href="/kanjifuda/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/kanjifuda/app-icon.png">
   <link rel="stylesheet" href="/kanjifuda/style.css">
+  <script defer src="/kanjifuda/seasons.js"></script>
 </head>
 <body>
   <div class="page">
@@ -33,10 +34,35 @@
           </a>
           <p class="availability">Free to start on iPhone and iPad · Works offline</p>
         </div>
-        <div class="cards">
-          <img src="/kanjifuda/n5-cherry.jpg" width="490" height="802" alt="">
-          <img src="/kanjifuda/n5-pampas.jpg" width="490" height="802" alt="">
-          <img src="/kanjifuda/n5-crane-pine.jpg" width="490" height="802" alt="A fan of hanafuda cards showing cherry blossoms, pampas grass and a crane beneath a red sun">
+        <div class="seasons">
+          <div class="cards" aria-live="polite">
+            <img src="/kanjifuda/n5-cherry.jpg" width="490" height="802" alt="">
+            <img src="/kanjifuda/n5-pampas.jpg" width="490" height="802" alt="">
+            <img src="/kanjifuda/n5-crane-pine.jpg" width="490" height="802" alt="A crane beneath a red sun">
+          </div>
+          <div class="picker" role="group" aria-label="Show cards by season" hidden>
+            <button>Spring</button>
+            <button>Summer</button>
+            <button>Autumn</button>
+            <button>Winter</button>
+          </div>
+        </div>
+      </section>
+      <section class="preview">
+        <h2>A small hand. <em>A little more Japanese.</em></h2>
+        <div class="screens">
+          <figure>
+            <figcaption>Read in context</figcaption>
+            <img src="/kanjifuda/hand.webp" width="603" height="1311" loading="lazy" alt="Choose the reading of 十日 in a Japanese sentence beneath four October maple cards.">
+          </figure>
+          <figure>
+            <figcaption>Discover the seasons</figcaption>
+            <img src="/kanjifuda/poem.webp" width="603" height="1311" loading="lazy" alt="A September haiku by Matsuo Bashō with furigana, an English translation and a chrysanthemum card.">
+          </figure>
+          <figure>
+            <figcaption>Revisit your kanji</figcaption>
+            <img src="/kanjifuda/collection.webp" width="603" height="1311" loading="lazy" alt="A collection of illustrated cards grouped by the kanji you’ve practiced.">
+          </figure>
         </div>
       </section>
     </main>
