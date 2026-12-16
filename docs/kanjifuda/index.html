@@ -35,30 +35,34 @@
   <link rel="icon" href="/kanjifuda/favicon.ico" sizes="any">
   <link rel="icon" href="/kanjifuda/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/kanjifuda/app-icon.png">
-  <link rel="stylesheet" href="/kanjifuda/style.css?v=decks-1">
+  <link rel="preload" href="/kanjifuda/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kanjifuda/style.css?v=print-1">
 </head>
-<body>
+<body class="landing">
   <div class="page">
     <header class="site-header">
       <a class="brand" href="/kanjifuda/" aria-label="Kanji Hanafuda home"><img src="/kanjifuda/app-icon.png" width="40" height="40" alt=""><span>Kanji Hanafuda</span></a>
       <nav aria-label="Kanji Hanafuda">
-        <a href="/kanjifuda/privacy/">Privacy</a>
+        <a href="#practice">Practice</a>
+        <a href="#decks">The decks</a>
       </nav>
     </header>
     <main id="content">
       <section class="hero">
         <div>
           <h1>Read Japanese, <em>card by card.</em></h1>
-          <p class="lede">Already know hiragana and katakana? Practice reading kanji with four illustrated hanafuda cards at a time.</p>
-          <p>How do you read <span lang="ja">日</span>? It depends on the word. In <span lang="ja">毎日</span> (every day) you hear <span lang="ja">まいにち</span>. In <span lang="ja">十日</span> (the tenth of the month) you hear <span lang="ja">とおか</span>.</p>
-          <p>Choose the reading of a word in a sentence, listen to the Japanese audio, then explore what the word means. Spaced repetition brings tricky readings back for review.</p>
+          <p class="lede">Practice reading kanji in Japanese sentences with a hand of four hanafuda cards. The illustrations change with the seasons.</p>
           <a class="download" href="https://apps.apple.com/app/id6825701527">
             <img src="/kanjifuda/app-store.svg" width="156" height="52" alt="Download Kanji Hanafuda on the App Store">
           </a>
           <p class="availability">Free to start on iPhone and iPad</p>
         </div>
-        <div class="cards"></div>
+        <figure class="season">
+          <div class="cards"></div>
+          <figcaption><span lang="ja"></span><span></span></figcaption>
+        </figure>
         <noscript>
+          <style>.season { display: none; }</style>
           <div class="cards">
             <img src="/kanjifuda/n5-chrysanthemum.jpg" width="490" height="802" alt="">
             <img src="/kanjifuda/n5-willow.jpg" width="490" height="802" alt="">
@@ -67,7 +71,18 @@
         </noscript>
         <script>
           // Local calendar, starting with December–February.
-          const month = (new Date().getMonth() + 1) % 12;
+          const today = new Date();
+          const month = (today.getMonth() + 1) % 12;
+          const plants = [
+            ['桐', 'Paulownia'], ['松', 'Pine'], ['梅', 'Plum'],
+            ['桜', 'Cherry blossom'], ['藤', 'Wisteria'], ['菖蒲', 'Iris'],
+            ['牡丹', 'Peony'], ['萩', 'Bush clover'], ['芒', 'Pampas grass'],
+            ['菊', 'Chrysanthemum'], ['紅葉', 'Maple'], ['柳', 'Willow']
+          ];
+          const [japanese, english] = plants[month];
+          const caption = document.querySelector('.season figcaption');
+          caption.firstElementChild.textContent = japanese;
+          caption.lastElementChild.textContent = `${today.toLocaleString('en', { month: 'long' })} · ${english}`;
           const [effect, count, motifs] = [
             ['snow', 15, ['paulownia', 'crane-pine', 'plum']],
             ['sakura', 5, ['cherry', 'wisteria', 'iris']],
@@ -95,10 +110,21 @@
           }
         </script>
       </section>
-      <section class="decks">
-        <h2>Five decks, twelve months</h2>
-        <p>Every hanafuda card belongs to a month. March brings cherry blossoms, June brings peonies, and October brings red maple leaves. Each deck has four cards for every month, for a total of <strong>240 seasonal illustrations</strong>.</p>
-        <p>Kanji are grouped by estimated Japanese-Language Proficiency Test (JLPT) level, from N5 for beginners to N1 for advanced readers. Each level has its own Japanese art style. Here’s October’s deer in all five.</p>
+      <section class="practice" id="practice">
+        <div>
+          <h2>One kanji, <em>many readings.</em></h2>
+          <p>Already know hiragana and katakana? Try reading <span lang="ja">日</span> in these two sentences. The character stays the same, but the word changes how you read it.</p>
+          <p>In the app, choose a reading, listen to the sentence and explore the word’s meaning. Spaced repetition brings tricky readings back for another look.</p>
+        </div>
+        <div class="examples">
+          <p><span lang="ja"><ruby>毎日<rt>まいにち</rt></ruby>本を読む。</span>I read a book every day.</p>
+          <p><span lang="ja"><ruby>十日<rt>とおか</rt></ruby>に会いましょう。</span>Let’s meet on the tenth.</p>
+        </div>
+      </section>
+      <section class="decks" id="decks">
+        <h2>Five decks, <em>twelve months.</em></h2>
+        <p>Each hanafuda deck holds four cards for every month, from January’s pine to December’s paulownia. Across five decks, that’s 240 seasonal illustrations.</p>
+        <p>Each deck pairs an estimated JLPT level with a Japanese art style. Follow October’s deer from the warm paper of N5 to the distant hills of N1.</p>
         <div class="styles">
           <figure>
             <img src="/kanjifuda/n5-maple.jpg" width="490" height="802" alt="A deer beneath bright maple leaves on warm Japanese paper">
@@ -121,12 +147,22 @@
             <figcaption><strong>N1</strong>Landscape</figcaption>
           </figure>
         </div>
-        <p>Browse the cards you’ve collected to revisit familiar kanji in different words. You can practice offline and sync your progress with iCloud.</p>
+        <p class="note">The Japanese-Language Proficiency Test (JLPT) levels are a guide, from N5 for beginners to N1 for advanced readers.</p>
+      </section>
+      <section class="closing">
+        <h2>A small hand. <em>A little more Japanese.</em></h2>
+        <p>Revisit the cards you’ve collected and meet familiar kanji in new words. Practice offline and sync your progress with iCloud.</p>
+        <a class="download" href="https://apps.apple.com/app/id6825701527">
+          <img src="/kanjifuda/app-store.svg" width="156" height="52" alt="Download Kanji Hanafuda on the App Store">
+        </a>
       </section>
     </main>
     <footer class="site-footer">
-      <span>Kanji Hanafuda · Trygve Tatsuya Falch</span>
-      <a href="mailto:post@falch.me">Contact</a>
+      <span>By Trygve Tatsuya Falch</span>
+      <nav aria-label="Support">
+        <a href="/kanjifuda/privacy/">Privacy</a>
+        <a href="mailto:post@falch.me">Contact</a>
+      </nav>
     </footer>
   </div>
 </body>
