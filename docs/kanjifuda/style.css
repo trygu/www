@@ -49,7 +49,6 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 .brand img { display: block; border-radius: 9px; }
 nav { display: flex; gap: 1.3rem; font-size: .95rem; }
 main { padding: clamp(2.5rem, 7vw, 5rem) 0; }
-.eyebrow { color: var(--red); text-transform: uppercase; letter-spacing: .16em; font: bold .75rem/1.5 system-ui, sans-serif; }
 h1, h2 { line-height: 1.25; letter-spacing: -.025em; }
 h1 { font-size: clamp(2.3rem, 6vw, 3.7rem); margin: .45rem 0 1.2rem; }
 h2 { font-size: 1.45rem; margin: 2.1rem 0 .5rem; }
@@ -86,6 +85,7 @@ p, li { max-width: 68ch; }
 .hero h1 { line-height: .99; font-size: clamp(3rem, 6.55vw, 5rem); }
 .hero h1 em { display: block; }
 .hero .lede { max-width: 36ch; font-size: 1.16em; line-height: 1.45; margin: 1.4rem 0; }
+.hero .intro { max-width: 38ch; margin-bottom: 1rem; text-wrap: balance; }
 .download { display: inline-block; vertical-align: top; margin-top: .6rem; border-radius: 9px; }
 .download img { display: block; }
 .landing .availability { font: .84rem/1.5 system-ui, sans-serif; margin-top: .75rem; }
@@ -169,8 +169,22 @@ p, li { max-width: 68ch; }
 .styles strong { display: block; margin: 1.2rem 0 .4rem; color: var(--red); font: 600 .8rem/1.2 system-ui, sans-serif; letter-spacing: .12em; }
 .decks .note { font: .86rem/1.6 system-ui, sans-serif; max-width: 65ch; }
 .closing p { max-width: 49ch; margin-bottom: 1.2rem; }
-.policy { max-width: 740px; }
-.policy h2 { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.author-note { font-style: italic; }
+.author-note::before { content: ""; display: block; width: 2rem; margin: 3rem auto 2rem; border-top: 1px solid var(--red); }
+.author-note .signature { color: var(--ink); font-style: normal; margin-bottom: 0; }
+.policy { max-width: 65ch; margin-inline: auto; padding-block: var(--space); }
+.policy header { text-align: center; }
+.policy h1 { font-size: clamp(2.75rem, 6.55vw, 5rem); line-height: 1; }
+.policy .lede { max-width: 45ch; margin: 1.25rem auto 0; font-size: 1.12em; text-wrap: balance; }
+.policy .updated { color: var(--red); font: 500 .8rem/1.5 system-ui, sans-serif; letter-spacing: .04em; }
+.policy h2 {
+  border-top: 1px solid var(--rule);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+}
+.policy p { max-width: none; text-wrap: pretty; }
+.policy strong { color: var(--ink); font-weight: 550; }
 .site-footer { border-top: 1px solid var(--rule); border-bottom: 0; color: var(--muted); font: .83rem/1.5 system-ui, sans-serif; padding-bottom: 2rem; }
 @media (max-width: 760px) {
   .landing { --space: 3.5rem; }
@@ -182,6 +196,7 @@ p, li { max-width: 68ch; }
   .landing .hero { padding-top: 2.5rem; }
   .hero h1 { font-size: clamp(2.7rem, 12vw, 4rem); }
   .hero .lede { margin: 1rem auto; font-size: 1.1rem; max-width: 33ch; }
+  .hero .intro { margin-inline: auto; }
   .season, noscript { grid-row: 1; width: min(70%, 290px); margin: auto; }
   .season figcaption { margin-top: 1rem; font-size: .65rem; gap: .55rem; }
   .season figcaption [lang="ja"] { font-size: 1rem; }

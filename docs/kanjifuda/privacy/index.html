@@ -10,23 +10,25 @@
   <link rel="icon" href="/kanjifuda/favicon.ico" sizes="any">
   <link rel="icon" href="/kanjifuda/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/kanjifuda/app-icon.png">
-  <link rel="stylesheet" href="/kanjifuda/style.css">
+  <link rel="preload" href="/kanjifuda/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kanjifuda/style.css?v=print-2">
 </head>
-<body>
+<body class="landing">
   <div class="page">
     <header class="site-header">
       <a class="brand" href="/kanjifuda/" aria-label="Kanji Hanafuda home"><img src="/kanjifuda/app-icon.png" width="40" height="40" alt=""><span>Kanji Hanafuda</span></a>
       <nav aria-label="Kanji Hanafuda">
-        <a href="/kanjifuda/">Home</a>
-        <a href="/kanjifuda/privacy/" aria-current="page">Privacy</a>
+        <a href="/kanjifuda/#practice">Practice</a>
+        <a href="/kanjifuda/#decks">The decks</a>
       </nav>
     </header>
     <main id="content">
       <article class="policy">
-        <p class="eyebrow">Kanji Hanafuda</p>
-        <h1>Privacy Policy</h1>
-        <p class="lede">Your practice history belongs to your practice. This page explains what Kanji Hanafuda stores and which Apple services it uses.</p>
-        <p><strong>Last updated:</strong> 22 November 2026</p>
+        <header>
+          <h1>Privacy <em>Policy</em></h1>
+          <p class="lede">Your practice history belongs to your practice. This page explains what Kanji Hanafuda stores and which Apple services it uses.</p>
+          <p class="updated">Last updated: <time datetime="2026-11-22">22 November 2026</time></p>
+        </header>
 
         <h2>Practice data on your device</h2>
         <p>The app saves your hands, answers, practice history, and the state needed to continue and review on your device. It also uses this history to count completed card plays for free practice. Japanese learning content and card artwork are bundled with the app, so you can practice offline.</p>
@@ -49,8 +51,11 @@
       </article>
     </main>
     <footer class="site-footer">
-      <span>Kanji Hanafuda · Trygve Tatsuya Falch</span>
-      <a href="mailto:post@falch.me">Contact</a>
+      <span>By Trygve Tatsuya Falch</span>
+      <nav aria-label="Support">
+        <a href="/kanjifuda/privacy/" aria-current="page">Privacy</a>
+        <a href="mailto:post@falch.me">Contact</a>
+      </nav>
     </footer>
   </div>
 </body>
