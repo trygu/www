@@ -170,12 +170,50 @@ p, li { max-width: 68ch; }
 .styles figcaption { font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.3; }
 .styles strong { display: block; margin: 1.2rem 0 .4rem; color: var(--red); font: 600 .8rem/1.2 system-ui, sans-serif; letter-spacing: .12em; }
 .decks .note { font: .86rem/1.6 system-ui, sans-serif; max-width: 65ch; }
-.poem { margin: 2.5rem auto 0; }
-.poem [lang="ja"] { display: block; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 2; color: var(--ink); }
-.poem ruby { color: var(--red); }
-.poem rt { font-size: .43em; }
-.poem figcaption { font-style: italic; margin-top: .8rem; }
-.poem .poem-author { font: 500 .78rem/1.5 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--red); font-style: normal; }
+.decks > p:not(.note) { max-width: 54ch; }
+.poem {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  max-width: 43rem;
+  margin: 1.8rem auto 2rem;
+  padding: clamp(1.4rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem);
+  border-block: 1px solid var(--rule);
+}
+.poem noscript { display: contents; }
+.poem [lang="ja"] {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+  text-align: start;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.9;
+  letter-spacing: .06em;
+  color: var(--ink);
+}
+.poem ruby { color: inherit; }
+.poem rt { color: var(--red); font-size: .43em; letter-spacing: normal; }
+.poem figcaption {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: left;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.35;
+  font-style: italic;
+  margin: 0;
+}
+.poem .poem-author {
+  display: block;
+  margin-top: .9rem;
+  font: 500 .78rem/1.5 system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
 .decks .download { margin-top: 1.6rem; }
 .closing p { max-width: 49ch; margin-bottom: 1.2rem; }
 .author-note { font-style: italic; }
@@ -217,6 +255,9 @@ p, li { max-width: 68ch; }
   .styles strong { margin: .8rem 0 .3rem; font-size: .72rem; }
 }
 @media (max-width: 560px) {
+  .poem { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-inline: .75rem; }
+  .poem [lang="ja"] { grid-column: 1; grid-row: 1; }
+  .poem figcaption { grid-column: 1; grid-row: 2; text-align: center; max-width: 30ch; justify-self: center; }
   .styles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem 4%; }
   .styles figure { grid-column: span 2; }
   .styles figure:nth-child(4) { grid-column: 2 / span 2; }

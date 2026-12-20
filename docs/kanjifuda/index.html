@@ -40,7 +40,7 @@ project: kanjifuda
   <link rel="icon" href="/kanjifuda/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/kanjifuda/app-icon.png">
   <link rel="preload" href="/kanjifuda/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/kanjifuda/style.css?v=print-4">
+  <link rel="stylesheet" href="/kanjifuda/style.css?v=print-5">
   <link rel="stylesheet" href="/related-works.css">
 </head>
 <body class="landing">
@@ -130,11 +130,11 @@ project: kanjifuda
       <section class="decks" id="decks">
         <h2>Five decks, <em>twelve months.</em></h2>
         <p>In hanafuda, the traditional Japanese card game, each month has its own plant and four cards. In the app, the hands change with the calendar, from January’s pine to December’s paulownia.</p>
-        <p>Music, poetry and Japan’s 72 microseasons mark the passing year. In September, the chrysanthemum cards are paired with a haiku Matsuo Bashō wrote in Nara in 1694.</p>
+        <p>Music, poetry and Japan’s 72 microseasons mark the passing year. In September, for example, the chrysanthemum cards are paired with a haiku Matsuo Bashō wrote in Nara in 1694.</p>
         <figure class="poem" id="season-poem">
           <noscript>
             <span lang="ja"><ruby>淋<rt>さび</rt></ruby>しさを<br><ruby>訪<rt>と</rt></ruby>うてくれぬか<br><ruby>桐一葉<rt>きりひとは</rt></ruby></span>
-            <figcaption>“Will you not visit me in my loneliness? — a single paulownia leaf.”<br><span class="poem-author">Matsuo Bashō</span></figcaption>
+            <figcaption>“Will you not visit me in my loneliness? — a single paulownia leaf.”<span class="poem-author">December · Matsuo Bashō</span></figcaption>
           </noscript>
         </figure>
         <p>The 240 seasonal illustrations span five decks, one for each approximate JLPT level. Follow October’s deer from the warm paper of N5 to the distant hills of N1.</p>
@@ -178,10 +178,12 @@ project: kanjifuda
               { lines: ['淋しさを', '訪うてくれぬか', '桐一葉'], ruby: [['淋', 'さび'], ['訪', 'と'], ['桐一葉', 'きりひとは']], en: 'Will you not visit me in my loneliness? — a single paulownia leaf.', author: 'Matsuo Bashō' }
             ];
             const rubyify = (line, pairs) => pairs.reduce((text, [base, reading]) => text.includes(base) ? text.split(base).join(`<ruby>${base}<rt>${reading}</rt></ruby>`) : text, line);
-            const poem = poems[new Date().getMonth()];
+            const now = new Date();
+            const poem = poems[now.getMonth()];
+            const month = new Intl.DateTimeFormat('en', { month: 'long' }).format(now);
             document.getElementById('season-poem').innerHTML =
               `<span lang="ja">${poem.lines.map(line => rubyify(line, poem.ruby)).join('<br>')}</span>` +
-              `<figcaption>“${poem.en}”<br><span class="poem-author">${poem.author}</span></figcaption>`;
+              `<figcaption>“${poem.en}”<span class="poem-author">${month} · ${poem.author}</span></figcaption>`;
           })();
         </script>
         <p class="note">The Japanese-Language Proficiency Test (JLPT) levels are a guide, from N5 for beginners to N1 for advanced readers.</p>
