@@ -161,8 +161,9 @@ p, li { max-width: 68ch; }
 .examples p { margin: 0 auto; font-style: italic; }
 .examples p + p::before { content: ""; display: block; width: 2rem; margin: 1.5rem auto; border-top: 1px solid var(--red); }
 .examples [lang="ja"] { display: block; font-size: clamp(1.5rem, 2.9vw, 2.4rem); color: var(--ink); margin-bottom: .35rem; }
-.examples ruby { color: var(--red); }
+.examples ruby { color: var(--ink); }
 .examples rt { font-size: .43em; }
+.examples .highlight { color: var(--red); }
 .decks, .closing { text-align: center; }
 .decks p, .closing p { max-width: 60ch; margin-inline: auto; text-wrap: pretty; }
 .styles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.5%; margin: 3rem 0 2rem; }
