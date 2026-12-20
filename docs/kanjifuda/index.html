@@ -131,6 +131,12 @@ project: kanjifuda
         <h2>Five decks, <em>twelve months.</em></h2>
         <p>In hanafuda, the traditional Japanese card game, each month has its own plant and four cards. In the app, the hands change with the calendar, from January’s pine to December’s paulownia.</p>
         <p>Music, poetry and Japan’s 72 microseasons mark the passing year. In September, the chrysanthemum cards are paired with a haiku Matsuo Bashō wrote in Nara in 1694.</p>
+        <figure class="poem" id="season-poem">
+          <noscript>
+            <span lang="ja"><ruby>淋<rt>さび</rt></ruby>しさを<br><ruby>訪<rt>と</rt></ruby>うてくれぬか<br><ruby>桐一葉<rt>きりひとは</rt></ruby></span>
+            <figcaption>“Will you not visit me in my loneliness? — a single paulownia leaf.”<br><span class="poem-author">Matsuo Bashō</span></figcaption>
+          </noscript>
+        </figure>
         <p>The 240 seasonal illustrations span five decks, one for each approximate JLPT level. Follow October’s deer from the warm paper of N5 to the distant hills of N1.</p>
         <div class="styles">
           <figure>
@@ -154,6 +160,30 @@ project: kanjifuda
             <figcaption><strong>N1</strong>Landscape</figcaption>
           </figure>
         </div>
+        <script>
+          // Season poem, matching the current calendar month. Source: season-poems.json in the app resources.
+          (() => {
+            const poems = [
+              { lines: ['幾霜に', '心ばせをの', '松かざり'], ruby: [['幾霜', 'いくしも'], ['心', 'こころ'], ['松', 'まつ']], en: 'How many frosts have come — the New Year pine still wears the resolve of Bashō.', author: 'Matsuo Bashō' },
+              { lines: ['梅が香に', '追ひ戻さるる', '寒さかな'], ruby: [['梅', 'うめ'], ['香', 'か'], ['追ひ', 'おい'], ['戻', 'もど'], ['寒', 'さむ']], en: 'In the plum’s fragrance — the cold of winter returns.', author: 'Matsuo Bashō' },
+              { lines: ['花の雲', '鐘は上野か', '浅草か'], ruby: [['花', 'はな'], ['雲', 'くも'], ['鐘', 'かね'], ['上野', 'うえの'], ['浅草', 'あさくさ']], en: 'A cloud of blossoms — that bell, from Ueno, or from Asakusa?', author: 'Matsuo Bashō' },
+              { lines: ['草臥れて', '宿かる頃や', '藤の花'], ruby: [['草臥', 'くたび'], ['宿', 'やど'], ['頃', 'ころ'], ['藤', 'ふじ'], ['花', 'はな']], en: 'Travel-worn, arriving where I lodge at last — wisteria in flower.', author: 'Matsuo Bashō' },
+              { lines: ['有難き', '姿拝まん', 'かきつばた'], ruby: [['有難', 'ありがた'], ['姿', 'すがた'], ['拝', 'おが']], en: 'A figure to revere — let me bow to it: the kakitsubata iris.', author: 'Matsuo Bashō' },
+              { lines: ['方百里', '雨雲よせぬ', '牡丹かな'], ruby: [['方百里', 'ほうひゃくり'], ['雨雲', 'あまぐも'], ['牡丹', 'ぼたん']], en: 'For a hundred ri, no rain cloud comes near — the peony.', author: 'Yosa Buson' },
+              { lines: ['白露を', 'こぼさぬ萩の', 'うねりかな'], ruby: [['白露', 'しらつゆ'], ['萩', 'はぎ']], en: 'Not one drop of white dew spills, for all its swaying — the bush clover.', author: 'Matsuo Bashō' },
+              { lines: ['名月や', '海に向かえば', '七小町'], ruby: [['名月', 'めいげつ'], ['海', 'うみ'], ['向', 'む'], ['七小町', 'ななこまち']], en: 'Harvest moon — facing the sea, all Seven Komachi at once.', author: 'Matsuo Bashō' },
+              { lines: ['菊の香や', '奈良には古き', '仏たち'], ruby: [['菊', 'きく'], ['香', 'か'], ['奈良', 'なら'], ['古', 'ふる'], ['仏', 'ほとけ']], en: 'The scent of chrysanthemums — in Nara, the Buddhas grown old.', author: 'Matsuo Bashō' },
+              { lines: ['うらやまし', '美しう成て散る', '紅葉'], ruby: [['美しう', 'うつくしゅう'], ['成て', 'なって'], ['散', 'ち'], ['紅葉', 'もみじ']], en: 'To grow so lovely, and then to fall — I envy the maple leaves.', author: 'Kagami Shikō' },
+              { lines: ['柳ちり', '清水かれ', '石ところどころ'], ruby: [['柳', 'やなぎ'], ['清水', 'しみず'], ['石', 'いし']], en: 'The willow is bare of leaves; the clear stream has run dry — stones here and there.', author: 'Yosa Buson' },
+              { lines: ['淋しさを', '訪うてくれぬか', '桐一葉'], ruby: [['淋', 'さび'], ['訪', 'と'], ['桐一葉', 'きりひとは']], en: 'Will you not visit me in my loneliness? — a single paulownia leaf.', author: 'Matsuo Bashō' }
+            ];
+            const rubyify = (line, pairs) => pairs.reduce((text, [base, reading]) => text.includes(base) ? text.split(base).join(`<ruby>${base}<rt>${reading}</rt></ruby>`) : text, line);
+            const poem = poems[new Date().getMonth()];
+            document.getElementById('season-poem').innerHTML =
+              `<span lang="ja">${poem.lines.map(line => rubyify(line, poem.ruby)).join('<br>')}</span>` +
+              `<figcaption>“${poem.en}”<br><span class="poem-author">${poem.author}</span></figcaption>`;
+          })();
+        </script>
         <p class="note">The Japanese-Language Proficiency Test (JLPT) levels are a guide, from N5 for beginners to N1 for advanced readers.</p>
         <a class="download" href="https://apps.apple.com/app/id6825701527">
           <img src="/kanjifuda/app-store.svg" width="156" height="52" alt="Download Kanji Hanafuda on the App Store">
