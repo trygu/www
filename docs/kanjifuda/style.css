@@ -129,17 +129,57 @@ p, li { max-width: 68ch; }
 .detail:nth-of-type(even) { scale: .8; }
 .detail:nth-of-type(3n) { scale: .6; }
 .leaf { width: 10%; background-image: url("leaf.webp"); }
-.sakura { width: 8%; background-image: url("sakura.webp"); }
+.sakura { width: 6%; background-image: url("sakura-petal.svg"); }
+.sakura, .snow { animation-name: sway; }
+@keyframes sway {
+  0% { top: -9%; opacity: 0; translate: 0; rotate: var(--tilt); }
+  12%, 80% { opacity: 1; }
+  30% { translate: var(--sway); rotate: calc(var(--tilt) + var(--turn) * .55); }
+  62% { translate: calc(var(--sway) * -.55); rotate: calc(var(--tilt) + var(--turn) * .35); }
+  100% { top: 96%; opacity: 0; translate: var(--sway); rotate: calc(var(--tilt) + var(--turn)); }
+}
 .snow {
-  width: 2.3%;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 4px #fff, 0 1px 3px #415b7966;
+  width: 4.2%;
+  background-image: url("snow.svg");
+}
+.snow:nth-of-type(even) {
+  width: 2.5%;
+  border-radius: 48% 56% 44% 60%;
+  background: linear-gradient(140deg, #fffdf5 40%, #c1ced2);
+  border: 1px solid #65758888;
 }
 .butterfly {
   width: 13%;
-  background-image: url("butterfly.webp");
   animation-name: flutter;
+  --beat: 1.45s;
+}
+.butterfly:nth-of-type(even) { --beat: 1.73s; }
+/* Keep the body and antennae still as the wings fold along the diagonal thorax. */
+.butterfly > span, .butterfly::before, .butterfly::after {
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat url("butterfly.webp");
+}
+.butterfly > span {
+  z-index: 1;
+  clip-path: polygon(41% 47%, 41% 20%, 70% 20%, 70% 41%, 49% 51%, 41% 60%, 41% 65%, 29% 78%, 25% 73%, 36% 60%);
+}
+.butterfly::before, .butterfly::after {
+  content: "";
+  transform-origin: 42% 55%;
+  animation: wingbeat var(--beat) ease-in-out infinite;
+}
+.butterfly::before {
+  clip-path: polygon(0 0, 41.5% 0, 41.5% 51%, 36% 60%, 25% 70%, 0 70%);
+}
+.butterfly::after {
+  clip-path: polygon(48% 51%, 70% 41%, 70% 0, 100% 0, 100% 100%, 41% 100%, 41% 59%);
+}
+@keyframes wingbeat {
+  0%, 22%, 44%, 66%, 100% { transform: rotate3d(5, -6, 0, 0deg); }
+  11%, 55% { transform: rotate3d(5, -6, 0, 65deg); }
+  33% { transform: rotate3d(5, -6, 0, 52deg); }
+  83% { transform: rotate3d(5, -6, 0, 18deg); }
 }
 @keyframes flutter {
   0% { top: 85%; opacity: 0; transform: rotate(15deg); }

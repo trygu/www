@@ -40,7 +40,7 @@ project: kanjifuda
   <link rel="icon" href="/kanjifuda/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/kanjifuda/app-icon.png">
   <link rel="preload" href="/kanjifuda/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/kanjifuda/style.css?v=print-6">
+  <link rel="stylesheet" href="/kanjifuda/style.css?v=print-12">
   <link rel="stylesheet" href="/related-works.css">
 </head>
 <body class="landing">
@@ -76,8 +76,9 @@ project: kanjifuda
           </div>
         </noscript>
         <script>
-          // Local calendar, starting with December–February.
-          const today = new Date();
+          // Local calendar, starting with December–February. `?month=N` previews month N (1–12).
+          const monthParam = Number(new URLSearchParams(location.search).get('month'));
+          const today = monthParam >= 1 && monthParam <= 12 ? new Date(2027, monthParam - 1, 15) : new Date();
           const month = (today.getMonth() + 1) % 12;
           const plants = [
             ['桐', 'Paulownia'], ['松', 'Pine'], ['梅', 'Plum'],
@@ -90,10 +91,10 @@ project: kanjifuda
           caption.firstElementChild.textContent = japanese;
           caption.lastElementChild.textContent = `${today.toLocaleString('en', { month: 'long' })} · ${english}`;
           const [effect, count, motifs] = [
-            ['snow', 15, ['paulownia', 'crane-pine', 'plum']],
-            ['sakura', 5, ['cherry', 'wisteria', 'iris']],
-            ['butterfly', 2, ['peony', 'bush-clover', 'pampas']],
-            ['leaf', 3, ['chrysanthemum', 'maple', 'willow']]
+            ['snow', 24, ['paulownia', 'crane-pine', 'plum']],
+            ['sakura', 18, ['cherry', 'wisteria', 'iris']],
+            ['butterfly', 4, ['peony', 'bush-clover', 'pampas']],
+            ['leaf', 5, ['chrysanthemum', 'maple', 'willow']]
           ][Math.floor(month / 3)];
           const cards = document.querySelector('.cards');
           // The last card sits on top of the fan.
@@ -109,9 +110,21 @@ project: kanjifuda
             const detail = document.createElement('span');
             detail.className = `detail ${effect}`;
             detail.setAttribute('aria-hidden', 'true');
-            detail.style.left = `${count <= 3 ? [5, 86, 73][i] : (i + 0.5) * 96 / count}%`;
-            detail.style.animationDelay = `${-2 - (i * 3.7) % 8}s`;
-            detail.style.animationDuration = `${9 + (i * 1.7) % 4}s`;
+            detail.style.left = `${count <= 5 ? [5, 86, 65, 29, 48][i] : (i + 0.5) * 96 / count}%`;
+            const snow = effect === 'snow';
+            const duration = snow ? 11 + (i * 2.3) % 6 : 9 + (i * 1.7) % 4;
+            const offset = snow ? ((i * .618 + .35) % 1) * duration : 2 + (i * 3.7) % 8;
+            detail.style.animationDuration = `${duration}s`;
+            detail.style.animationDelay = `${-offset}s`;
+            if (effect === 'butterfly') {
+              detail.append(document.createElement('span'));
+            }
+            if (effect === 'sakura' || snow) {
+              const direction = (snow ? i % 4 < 2 : i % 2) ? -1 : 1;
+              detail.style.setProperty('--sway', `${direction * (65 + i * 37 % 85)}%`);
+              detail.style.setProperty('--tilt', `${i * 137 % 360}deg`);
+              detail.style.setProperty('--turn', `${direction * (120 + i * 53 % 180)}deg`);
+            }
             cards.append(detail);
           }
         </script>
@@ -178,7 +191,9 @@ project: kanjifuda
               { lines: ['淋しさを', '訪うてくれぬか', '桐一葉'], ruby: [['淋', 'さび'], ['訪', 'と'], ['桐一葉', 'きりひとは']], en: 'Will you not visit me in my loneliness? — a single paulownia leaf.', author: 'Matsuo Bashō' }
             ];
             const rubyify = (line, pairs) => pairs.reduce((text, [base, reading]) => text.includes(base) ? text.split(base).join(`<ruby>${base}<rt>${reading}</rt></ruby>`) : text, line);
-            const now = new Date();
+            // Season poem, matching the current calendar month. Source: season-poems.json in the app resources.
+            const monthParam = Number(new URLSearchParams(location.search).get('month'));
+            const now = monthParam >= 1 && monthParam <= 12 ? new Date(2027, monthParam - 1, 15) : new Date();
             const poem = poems[now.getMonth()];
             const month = new Intl.DateTimeFormat('en', { month: 'long' }).format(now);
             document.getElementById('season-poem').innerHTML =
